@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopEasy</title>
+  <style>
+
+    /* ===== BASIC RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+      color: #333;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      background: #6c63ff;
+      color: white;
+      padding: 16px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav h1 {
+      font-size: 22px;
+      letter-spacing: 1px;
+    }
+
+    #cart-btn {
+      background: white;
+      color: #6c63ff;
+      border: none;
+      padding: 9px 20px;
+      border-radius: 25px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #cart-btn:hover {
+      background: #eee;
+    }
+
+    /* ===== BANNER ===== */
+    .banner {
+      background: linear-gradient(135deg, #6c63ff, #a78bfa);
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .banner h2 {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .banner p {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    /* ===== SECTION TITLE ===== */
+    .section-title {
+      text-align: center;
+      font-size: 24px;
+      margin: 36px 0 20px;
+      color: #444;
+    }
+
+    /* ===== PRODUCTS GRID ===== */
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      padding: 0 30px 50px;
+    }
+
+    /* ===== PRODUCT CARD ===== */
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 24px 20px;
+      width: 200px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card .emoji {
+      font-size: 55px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .card .price {
+      color: #6c63ff;
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+
+    .card button {
+      background: #6c63ff;
+      color: white;
+      border: none;
+      padding: 9px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .card button:hover {
+      background: #5548e0;
+    }
+
+    /* ===== CART SIDEBAR ===== */
+    .cart-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.4);
+      z-index: 10;
+    }
+
+    .cart-box {
+      position: fixed;
+      top: 0; right: 0;
+      width: 320px;
+      height: 100%;
+      background: white;
+      z-index: 20;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+    }
+
+    .cart-box h2 {
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: #6c63ff;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 18px; right: 20px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #888;
+    }
+
+    /* Cart item row */
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+    }
+
+    .cart-item span {
+      flex: 1;
+    }
+
+    .cart-item .item-price {
+      color: #6c63ff;
+      font-weight: bold;
+      margin: 0 10px;
+    }
+
+    .cart-item button {
+      background: #ff4d4d;
+      color: white;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .empty-msg {
+      color: #aaa;
+      text-align: center;
+      margin-top: 30px;
+      font-size: 15px;
+    }
+
+    /* Total & checkout */
+    .cart-footer {
+      margin-top: auto;
+      border-top: 1px solid #eee;
+      padding-top: 16px;
+    }
+
+    .cart-footer .total {
+      font-size: 17px;
+      font-weight: bold;
+      margin-bottom: 14px;
+      text-align: right;
+    }
+
+    .cart-footer button {
+      width: 100%;
+      padding: 13px;
+      background: #6c63ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .cart-footer button:hover {
+      background: #5548e0;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #ddd;
+      color: #777;
+      font-size: 13px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h1>🛍️ ShopEasy</h1>
+    <button id="cart-btn" onclick="openCart()">🛒 Cart (<span id="cart-count">0</span>)</button>
+  </nav>
+
+  <!-- BANNER -->
+  <div class="banner">
+    <h2>Welcome to shopsyy 🎉</h2>
+    <p>Find the best products at the best prices!</p>
+  </div>
+
+  <!-- PRODUCTS -->
+  <h2 class="section-title">Our Products</h2>
+  <div class="products" id="product-list"></div>
+
+  <!-- CART OVERLAY (dark background) -->
+  <div class="cart-overlay" id="overlay" onclick="closeCart()"></div>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-box" id="cart-box" style="display:none">
+    <button class="close-btn" onclick="closeCart()">✕</button>
+    <h2>🛒 Your Cart</h2>
+    <div id="cart-items-list"></div>
+    <div class="cart-footer">
+      <div class="total">Total: ₹<span id="total-price">0</span></div>
+      <button onclick="checkout()">Checkout ✅</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>© 2026 ShopEasy. Made with ❤️</footer>
+
+  <script>
+
+    // ===== PRODUCTS DATA =====
+    const products = [
+      { id: 1, name: "T-Shirt",     emoji: "👕", price: 499  },
+      { id: 2, name: "Sneakers",    emoji: "👟", price: 1299 },
+      { id: 3, name: "Watch",       emoji: "⌚", price: 2499 },
+      { id: 4, name: "Backpack",    emoji: "🎒", price: 999  },
+      { id: 5, name: "Sunglasses",  emoji: "🕶️", price: 799  },
+      { id: 6, name: "Cap",         emoji: "🧢", price: 399  },
+      { id: 7, name: "Headphones",  emoji: "🎧", price: 1799 },
+      { id: 8, name: "Hoodie",      emoji: "🧥", price: 899  },
+    ];
+
+    // Cart is an array of product objects
+    let cart = [];
+
+    // ===== SHOW PRODUCTS ON PAGE =====
+    function showProducts() {
+      const list = document.getElementById("product-list");
+
+      products.forEach(function(p) {
+        list.innerHTML += `
+          <div class="card">
+            <div class="emoji">${p.emoji}</div>
+            <h3>${p.name}</h3>
+            <div class="price">₹${p.price}</div>
+            <button onclick="addToCart(${p.id})">Add to Cart</button>
+          </div>
+        `;
+      });
+    }
+
+    // ===== ADD ITEM TO CART =====
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      cart.push(product);
+      updateCartCount();
+    }
+
+    // ===== UPDATE CART COUNT IN NAVBAR =====
+    function updateCartCount() {
+      document.getElementById("cart-count").textContent = cart.length;
+    }
+
+    // ===== OPEN CART =====
+    function openCart() {
+      document.getElementById("cart-box").style.display = "flex";
+      document.getElementById("overlay").style.display = "block";
+      renderCart();
+    }
+
+    // ===== CLOSE CART =====
+    function closeCart() {
+      document.getElementById("cart-box").style.display = "none";
+      document.getElementById("overlay").style.display = "none";
+    }
+
+    // ===== SHOW CART ITEMS =====
+    function renderCart() {
+      const listDiv = document.getElementById("cart-items-list");
+      listDiv.innerHTML = "";
+
+      if (cart.length === 0) {
+        listDiv.innerHTML = `<p class="empty-msg">Your cart is empty 😕</p>`;
+        document.getElementById("total-price").textContent = "0";
+        return;
+      }
+
+      let total = 0;
+
+      cart.forEach(function(item, index) {
+        total += item.price;
+        listDiv.innerHTML += `
+          <div class="cart-item">
+            <span>${item.emoji} ${item.name}</span>
+            <span class="item-price">₹${item.price}</span>
+            <button onclick="removeItem(${index})">✕</button>
+          </div>
+        `;
+      });
+
+      document.getElementById("total-price").textContent = total;
+    }
+
+    // ===== REMOVE ITEM =====
+    function removeItem(index) {
+      cart.splice(index, 1);
+      updateCartCount();
+      renderCart();
+    }
+
+    // ===== CHECKOUT =====
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Add some items first!");
+        return;
+      }
+      alert("🎉 Order placed! Thank you for shopping.");
+      cart = [];
+      updateCartCount();
+      closeCart();
+    }
+
+    // ===== START =====
+    showProducts();
+
+  </script>
+
+</body>
+</html>
